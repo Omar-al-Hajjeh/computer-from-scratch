@@ -44,4 +44,4 @@ Run `./tools/noise_margins` on Linux or macOS, or `.\tools\noise_margins.exe` in
 
 The calculator prints the low noise margin `VIL - VOL`, the high noise margin `VOH - VIH`, and the smaller of the two as the noise immunity. Results are shown to two decimal places. It then classifies an input voltage as low when it is at or below VIL, high when it is at or above VIH, or forbidden between the thresholds.
 
-The tests in `tests/test_noise_margins.c` cover valid and invalid levels, margin calculations, and classification at and around the thresholds.
+The tests in `tests/test_noise_margins.c` cover valid and invalid levels, margin calculations, and classification at and around the thresholds. See [tools/README.md](tools/README.md) for an example.
