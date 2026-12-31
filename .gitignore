@@ -13,3 +13,6 @@
 *.gcno
 /build/
 /converter
+/tools/noise_margins
+/tests/test_noise_margins
+/tests/test_conversions

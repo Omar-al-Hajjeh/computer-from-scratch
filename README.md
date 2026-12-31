@@ -1,6 +1,6 @@
 # computer-from-scratch
 
-A learning project to build a small computer in C while following MIT 6.004. The repository currently includes a number converter, a noise-margin calculator, and tests for the calculator.
+A learning project to build a small computer in C while following MIT 6.004. The repository currently includes a number converter, a noise-margin calculator, and tests for both.
 
 ## Structure
 
@@ -18,7 +18,7 @@ A learning project to build a small computer in C while following MIT 6.004. The
 | `tools/` | Noise margins, timing, Turing machine |
 | `tests/` | Project tests |
 
-Directories also serve as a roadmap for future exercises. The converter's entry point and shared header currently live at the repository root, in `main.c` and `conversions.h`.
+Directories also serve as a roadmap for future exercises. The converter's entry point, conversion functions, and shared header live in `common/`.
 
 ## Build
 
@@ -26,7 +26,7 @@ With GCC and GNU Make installed, run the following commands from the repository 
 
 ```sh
 make        # Build the converter and noise-margin calculator
-make test   # Build and run the noise-margin tests
+make test   # Build and run the converter and noise-margin tests
 make clean  # Remove build outputs
 ```
 
@@ -37,6 +37,14 @@ The Makefile builds with `gcc -Wall -Wextra`. On Windows, executables have an `.
 Run `./converter` on Linux or macOS, or `.\converter.exe` in PowerShell. Choose decimal, binary, or hexadecimal for the input and output. Enter digits without a `0b` or `0x` prefix. Values must fit in `uintmax_t`. Hexadecimal output uses uppercase letters.
 
 For example, choosing binary input `11010` and hexadecimal output produces `1A`.
+
+The converter rejects invalid digits, empty input, values outside the
+`uintmax_t` range, and lines longer than its input buffer. The shared
+`parse_number` and `format_number` functions are declared in
+`common/conversions.h`. Formatting uses a caller-provided buffer.
+
+The tests in `tests/test_conversions.c` cover zero, the maximum value and
+overflow, invalid and empty input, decimal prefixes, and lowercase hex.
 
 ## Noise margins
 

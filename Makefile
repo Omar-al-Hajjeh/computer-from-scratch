@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra
-CPPFLAGS = -I.
+CPPFLAGS = -Icommon
 
 ifeq ($(OS),Windows_NT)
 EXE = .exe
@@ -10,12 +10,12 @@ EXE =
 TARGET = converter
 endif
 
-SOURCES = main.c common/to_binary.c common/to_decimal.c common/to_hexadecimal.c
+SOURCES = common/main.c common/conversions.c
 
 .PHONY: all test clean
 all: $(TARGET) tools/noise_margins$(EXE)
 
-$(TARGET): $(SOURCES) conversions.h
+$(TARGET): $(SOURCES) common/conversions.h
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SOURCES) -o $@
 
 tools/noise_margins$(EXE): tools/noise_margins.c tools/noise_margins.h
@@ -24,8 +24,12 @@ tools/noise_margins$(EXE): tools/noise_margins.c tools/noise_margins.h
 tests/test_noise_margins$(EXE): tests/test_noise_margins.c tools/noise_margins.c tools/noise_margins.h
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DNOISE_MARGINS_NO_MAIN tests/test_noise_margins.c tools/noise_margins.c -o $@
 
-test: all tests/test_noise_margins$(EXE)
+tests/test_conversions$(EXE): tests/test_conversions.c common/conversions.c common/conversions.h
+	$(CC) $(CPPFLAGS) $(CFLAGS) tests/test_conversions.c common/conversions.c -o $@
+
+test: all tests/test_noise_margins$(EXE) tests/test_conversions$(EXE)
 	./tests/test_noise_margins$(EXE)
+	./tests/test_conversions$(EXE)
 
 clean:
-	$(RM) $(TARGET) tools/noise_margins$(EXE) tests/test_noise_margins$(EXE)
+	$(RM) $(TARGET) tools/noise_margins$(EXE) tests/test_noise_margins$(EXE) tests/test_conversions$(EXE)
